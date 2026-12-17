@@ -9,4 +9,13 @@ public class Account {
         }
         Balance += amount;
     }
+    public void Withdraw(decimal amount) {
+        if (amount <= 0) {
+            throw new ArgumentException("Tried to withdraw 0 or negative number");
+        }
+        if (amount > Balance) {
+            throw new InvalidOperationException("Can't deposit more than balance");
+        }
+        Balance -= amount;
+    }
 }
